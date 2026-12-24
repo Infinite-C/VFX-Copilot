@@ -509,6 +509,71 @@ class ApiAndAgentWorkflowTests(unittest.IsolatedAsyncioTestCase):
         raw_log = self.log_path.read_text(encoding="utf-8")
         self.assertNotIn("test-key-never-logged", raw_log)
 
+    async def test_local_qwen_ollama_config_and_think_tag_stripping(self) -> None:
+        # Local loopback config (e.g. Ollama qwen4:35b) works without a cloud API key
+        cfg = LLMConfig.from_env(
+            dotenv_override={
+                "VFX_LLM_BASE_URL": "http://127.0.0.1:11434/v1",
+                "VFX_LLM_MODEL": "qwen4:35b",
+            }
+        )
+        self.assertTrue(cfg.is_configured)
+        self.assertTrue(cfg.is_local_endpoint)
+        self.assertEqual(cfg.model, "qwen4:35b")
+        self.assertEqual(cfg.timeout_s, 90.0)
+
+        def _qwen_mock_handler(request: httpx.Request) -> httpx.Response:
+            payload = json.loads(request.content.decode("utf-8"))
+            self.assertEqual(payload["model"], "qwen4:35b")
+            return httpx.Response(
+                200,
+                json={
+                    "choices": [
+                        {
+                            "message": {
+                                "content": (
+                                    "<think>\n用户询问对比两版脉冲 PC 端本次才出现的错误，属于 delta 动作。\n</think>\n"
+                                    '```json\n{"action": "delta", "platform": "pc", "explanation_hint": "对比前后版本"}\n```'
+                                )
+                            }
+                        }
+                    ],
+                    "usage": {"prompt_tokens": 210, "completion_tokens": 64, "total_tokens": 274},
+                },
+            )
+
+        local_qwen = OpenAICompatibleLLMPlanner(
+            config=cfg,
+            http_transport=httpx.MockTransport(_qwen_mock_handler),
+        )
+        qwen_engine = RunEngine(repo=self.repo, audit_logger=self.logger, llm_planner=local_qwen)
+        qwen_app = create_app(engine=qwen_engine)
+        async with httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=qwen_app), base_url="http://testserver"
+        ) as qwen_client:
+            h = (await qwen_client.get("/api/health")).json()
+            self.assertTrue(h["llm_configured"])
+            self.assertEqual(h["llm_model"], "qwen4:35b")
+
+            r = await qwen_client.post(
+                "/api/runs",
+                json={
+                    "request_id": "req-qwen-local-1",
+                    "session_id": "sess-qwen-local",
+                    "bundle": "Gale",
+                    "question": "对比两版，风痕 PC 端有本次才出现的错误吗？",
+                    "mode": "llm",
+                },
+            )
+            s = await wait_until_terminal(qwen_client, r.json()["run_id"])
+            self.assertEqual(s["state"], "completed")
+            self.assertEqual(s["action"], "delta")
+            self.assertEqual(s["items"], ["oversize:T_Gale_Dust"])
+
+        # Confirm <think> hidden reasoning was NEVER written to audit log
+        raw_log = self.log_path.read_text(encoding="utf-8")
+        self.assertNotIn("<think>", raw_log)
+
 
 if __name__ == "__main__":
     unittest.main()

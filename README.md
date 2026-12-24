@@ -99,9 +99,18 @@ python cases/vfx_tools.py dev cases/example.json
 - `evaluation/`：与 `cases/answers/` 隔离的批量评测器（`run_eval.py`）与分阶段耗时/大规模图扩展基准脚本（`benchmark_bottleneck.py`）。
 - 依赖锁文件：Python 依赖见 `requirements.txt` 与锁定版本 `requirements.lock.txt`；前端依赖锁见 `frontend/package-lock.json`；可选模型配置模板见 `.env.example`。
 
-### 2. 首次启动与后续启动命令（Windows PowerShell）
+### 2. 运行环境、配置要求与启动命令
 
-> 说明：若 Windows PowerShell 启用了默认脚本执行策略（禁止加载 `npm.ps1`），请统一使用 `npm.cmd` 调用前端命令。无需配置任何 API Key、CUDA、Docker 或游戏引擎即可直接启动完整离线工作台。
+本项目默认以**离线规则模式**启动，不强制依赖游戏引擎、CUDA、Docker 或外部 API Key（本次实测基线环境：Windows 10、Python 3.11.9、Node.js v24.18.0）：
+
+| 运行模式 | 软件依赖 | 硬件 / 显存要求 | 适用场景 |
+|---|---|---|---|
+| **离线规则模式（默认）** | Python 3.10+（推荐 3.11）、Node.js 18+ | 普通办公电脑，内存 ≥ 2 GB，**无需独显与 API Key** | 零配置快速演示、CI 回归检查、脚本基线 |
+| **云端模型模式（可选）** | 同上 + 任意 OpenAI 兼容 API Key | 同上（无本地 GPU 算力要求） | 自然语言长尾问句意图规划 |
+| **本地模型 · 轻量（7B/8B）** | 同上 + Ollama / vLLM / LM Studio | 建议显存 ≥ 8 GB（4-bit 量化） | 普通开发机本地私有化部署 |
+| **本地模型 · Qwen4:35B** | 同上 + Ollama（`qwen4:35b`）或 vLLM | 4-bit 量化建议显存 ≥ 24 GB（或 ≥ 32 GB 统一/系统内存）；FP16 需 ≥ 72 GB 显存 | 高准确度本地复杂语义消歧 |
+
+> 说明：若 Windows PowerShell 启用了默认脚本执行策略（禁止加载 `npm.ps1`），请统一使用 `npm.cmd` 调用前端命令。
 
 #### 首次安装依赖
 
@@ -128,11 +137,18 @@ npm.cmd run dev
 
 浏览器打开 `http://127.0.0.1:5173/` 即可使用。
 
-#### 可选：启用真实大模型规划模式
+#### 可选：启用本地模型（如 Ollama `qwen4:35b`）或云端大模型规划模式
 
-仅做意图识别与结构化参数提取，所有阻断结论与引用路径仍强制由只读工具计算并做 Pydantic 结构化校验：
+模型仅负责意图识别与结构化参数提取（自动剥离 Qwen `<think>...</think>` 思考块且不记入日志），所有阻断结论与引用路径仍强制由只读工具计算并经 Pydantic 校验。可在根目录复制 `.env.example` 为 `.env`，或在启动后端前设置环境变量：
 
 ```powershell
+# 方案 A：接入本地 Ollama 运行的 qwen4:35b（回环地址免云端 Key、自动绕过系统代理、默认 90s 超时兼容冷启动）
+$env:VFX_LLM_BASE_URL="http://127.0.0.1:11434/v1"
+$env:VFX_LLM_MODEL="qwen4:35b"
+$env:VFX_LLM_TIMEOUT_S="90"
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+
+# 方案 B：接入云端 OpenAI 兼容 API
 $env:VFX_LLM_API_KEY="your-api-key"
 $env:VFX_LLM_BASE_URL="https://api.openai.com/v1"
 $env:VFX_LLM_MODEL="gpt-4o-mini"
@@ -142,7 +158,7 @@ python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ### 3. 自动化测试、回归评测与故障排查命令
 
 ```powershell
-# 运行全部单元测试与异步 API/SSE/取消竞态/故障恢复/Mock 模型校验测试（29 项）
+# 运行全部单元测试与异步 API/SSE/取消竞态/故障恢复/本地 Qwen 模型校验测试（30 项）
 python -m unittest discover -s tests -v
 
 # 生成开发集（dev 16 题）离线预测并用官方判分器评分

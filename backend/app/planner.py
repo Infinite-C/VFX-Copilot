@@ -11,13 +11,15 @@ import os
 import re
 from typing import Any
 
+from urllib.parse import urlparse
+
 import httpx
 from pydantic import ValidationError
 
 from .domain import audit_items, delta_items
 from .schemas import LLMPlanSchema, RunCreateRequest
 from .session_store import PendingIntent, SessionState
-from .snapshot_adapter import LoadedBundle, LoadedPolicy, is_safe_identifier
+from .snapshot_adapter import PROJECT_ROOT, LoadedBundle, LoadedPolicy, is_safe_identifier
 
 
 class PlannerError(Exception):
@@ -499,33 +501,90 @@ class OfflineRulePlanner:
         )
 
 
+def _read_dotenv_fallback() -> dict[str, str]:
+    """Reads PROJECT_ROOT/.env as fallback key-values without mutating os.environ."""
+    env_path = PROJECT_ROOT / ".env"
+    if not env_path.is_file():
+        return {}
+    values: dict[str, str] = {}
+    for raw_line in env_path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        key = k.strip()
+        val = v.strip().strip('"').strip("'")
+        if key:
+            values[key] = val
+    return values
+
+
+def _is_loopback_base_url(base_url: str) -> bool:
+    try:
+        host = (urlparse(base_url).hostname or "").lower()
+    except ValueError:
+        return False
+    return host in ("127.0.0.1", "localhost", "::1")
+
+
+def _extract_json_from_llm_content(raw_content: str) -> str:
+    """Strips Qwen/DeepSeek <think>...</think> blocks and Markdown fences before JSON parsing."""
+    without_think = re.sub(r"<think>[\s\S]*?</think>", "", raw_content, flags=re.IGNORECASE).strip()
+    without_fence = re.sub(r"^```(?:json)?\s*|\s*```$", "", without_think.strip())
+    cleaned = without_fence.strip()
+    if not cleaned.startswith("{"):
+        start = cleaned.find("{")
+        end = cleaned.rfind("}")
+        if start != -1 and end != -1 and end > start:
+            return cleaned[start : end + 1]
+    return cleaned
+
+
 @dataclass(frozen=True)
 class LLMConfig:
     api_key: str | None
     base_url: str
     model: str
-    timeout_s: float = 20.0
+    timeout_s: float = 60.0
 
     @classmethod
-    def from_env(cls) -> "LLMConfig":
-        api_key = (
-            os.environ.get("VFX_LLM_API_KEY")
-            or os.environ.get("OPENAI_API_KEY")
+    def from_env(cls, dotenv_override: dict[str, str] | None = None) -> "LLMConfig":
+        dotenv_vals = dotenv_override if dotenv_override is not None else _read_dotenv_fallback()
+
+        def _get(name: str, default: str = "") -> str:
+            if name in os.environ:
+                return os.environ[name]
+            return dotenv_vals.get(name, default)
+
+        raw_base = _get("VFX_LLM_BASE_URL", "").strip().rstrip("/")
+        base_explicitly_set = bool(raw_base)
+        base_url = raw_base or "https://api.openai.com/v1"
+
+        api_key: str | None = (
+            _get("VFX_LLM_API_KEY").strip()
+            or _get("OPENAI_API_KEY").strip()
             or None
         )
-        if api_key is not None:
-            api_key = api_key.strip() or None
-        base_url = os.environ.get("VFX_LLM_BASE_URL", "https://api.openai.com/v1").strip().rstrip("/")
-        model = os.environ.get("VFX_LLM_MODEL", "gpt-4o-mini").strip()
+        # Local inference servers (Ollama / vLLM / LM Studio / llama.cpp) on 127.0.0.1/localhost
+        # do not require a cloud API key once VFX_LLM_BASE_URL is explicitly pointed at them.
+        if api_key is None and base_explicitly_set and _is_loopback_base_url(base_url):
+            api_key = "local"
+
+        model = _get("VFX_LLM_MODEL", "gpt-4o-mini").strip() or "gpt-4o-mini"
+        default_timeout = "90.0" if _is_loopback_base_url(base_url) else "20.0"
         try:
-            timeout_s = float(os.environ.get("VFX_LLM_TIMEOUT_S", "20.0"))
+            timeout_s = float(_get("VFX_LLM_TIMEOUT_S", default_timeout))
         except ValueError:
-            timeout_s = 20.0
+            timeout_s = float(default_timeout)
         return cls(api_key=api_key, base_url=base_url, model=model, timeout_s=timeout_s)
 
     @property
     def is_configured(self) -> bool:
         return bool(self.api_key)
+
+    @property
+    def is_local_endpoint(self) -> bool:
+        return _is_loopback_base_url(self.base_url)
 
 
 class OpenAICompatibleLLMPlanner:
@@ -625,9 +684,11 @@ class OpenAICompatibleLLMPlanner:
         }
 
         try:
+            # Bypass system HTTP_PROXY for localhost/127.0.0.1 inference servers (Ollama/vLLM)
             async with httpx.AsyncClient(
                 timeout=self._config.timeout_s,
                 transport=self._transport,
+                trust_env=not self._config.is_local_endpoint,
             ) as client:
                 resp = await client.post(
                     f"{self._config.base_url}/chat/completions",
@@ -663,8 +724,7 @@ class OpenAICompatibleLLMPlanner:
         try:
             body = resp.json()
             raw_content = body["choices"][0]["message"]["content"]
-            # Strip markdown code fences if an OpenAI-compatible provider wraps JSON
-            cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_content.strip())
+            cleaned = _extract_json_from_llm_content(raw_content)
             parsed_json = json.loads(cleaned)
             validated = LLMPlanSchema.model_validate(parsed_json)
         except (KeyError, IndexError, TypeError, json.JSONDecodeError, ValidationError) as exc:
