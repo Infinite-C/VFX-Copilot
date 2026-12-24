@@ -1,0 +1,98 @@
+{
+  "display_name": "脉冲",
+  "previous": {
+    "deliver": [
+      "FX_Pulse_Burst",
+      "FX_Pulse_Loop"
+    ],
+    "assets": {
+      "FX_Pulse_Burst": {
+        "refs": [
+          "M_Pulse_Main",
+          "M_Pulse_Dust"
+        ]
+      },
+      "FX_Pulse_Loop": {
+        "refs": [
+          "M_Pulse_Main",
+          "M_Pulse_Trail"
+        ]
+      },
+      "M_Pulse_Main": {
+        "refs": [
+          "T_Pulse_Core"
+        ]
+      },
+      "M_Pulse_Trail": {
+        "refs": [
+          "T_Pulse_Trail"
+        ]
+      },
+      "M_Pulse_Dust": {
+        "refs": [
+          "T_Pulse_Dust"
+        ]
+      },
+      "T_Pulse_Trail": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Pulse_Dust": {
+        "refs": [],
+        "width": 2048,
+        "height": 8192
+      },
+      "T_Pulse_Spare": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  },
+  "current": {
+    "deliver": [
+      "FX_Pulse_Burst",
+      "FX_Pulse_Loop"
+    ],
+    "assets": {
+      "FX_Pulse_Burst": {
+        "refs": [
+          "M_Pulse_Main",
+          "M_Pulse_Dust"
+        ]
+      },
+      "FX_Pulse_Loop": {
+        "refs": [
+          "M_Pulse_Main",
+          "M_Pulse_Trail"
+        ]
+      },
+      "M_Pulse_Main": {
+        "refs": [
+          "T_Pulse_Core"
+        ]
+      },
+      "M_Pulse_Trail": {
+        "refs": [
+          "T_Pulse_Trail"
+        ]
+      },
+      "M_Pulse_Dust": {
+        "refs": [
+          "T_Pulse_Dust"
+        ]
+      },
+      "T_Pulse_Trail": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Pulse_Dust": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      }
+    }
+  }
+}

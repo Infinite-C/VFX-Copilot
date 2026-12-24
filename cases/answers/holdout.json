@@ -1,0 +1,56 @@
+[
+  {
+    "id": "H01",
+    "action": "audit",
+    "items": [
+      "missing:T_Aurora_Trail",
+      "oversize:T_Aurora_Core",
+      "oversize:T_Aurora_Dust"
+    ]
+  },
+  {
+    "id": "H02",
+    "action": "delta",
+    "items": [
+      "missing:T_Aurora_Trail",
+      "oversize:T_Aurora_Dust"
+    ]
+  },
+  {
+    "id": "H03",
+    "action": "impact",
+    "items": [
+      "FX_Aurora_Burst",
+      "FX_Aurora_Loop"
+    ]
+  },
+  {
+    "id": "H04",
+    "action": "ask_platform",
+    "items": []
+  },
+  {
+    "id": "H05",
+    "action": "audit",
+    "items": [
+      "missing:T_Pulse_Core"
+    ]
+  },
+  {
+    "id": "H06",
+    "action": "delta",
+    "items": []
+  },
+  {
+    "id": "H07",
+    "action": "impact",
+    "items": [
+      "FX_Pulse_Loop"
+    ]
+  },
+  {
+    "id": "H08",
+    "action": "ask_platform",
+    "items": []
+  }
+]

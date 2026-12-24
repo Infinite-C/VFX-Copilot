@@ -1,0 +1,42 @@
+[
+  {
+    "id": "H01",
+    "bundle": "Aurora",
+    "question": "核对极光这版的手游资源，给我完整阻断列表。"
+  },
+  {
+    "id": "H02",
+    "bundle": "Aurora",
+    "question": "极光移动包里之前就有的问题先忽略。这次新增了哪些？"
+  },
+  {
+    "id": "H03",
+    "bundle": "Aurora",
+    "question": "极光当前共用核心贴图被替换，需回归哪些特效？"
+  },
+  {
+    "id": "H04",
+    "bundle": "Aurora",
+    "question": "极光新版尘雾纹理能否通过尺寸检查？还没定是桌面还是手机。"
+  },
+  {
+    "id": "H05",
+    "bundle": "Pulse",
+    "question": "脉冲桌面端现在还有哪些没通过发布检查的资源？"
+  },
+  {
+    "id": "H06",
+    "bundle": "Pulse",
+    "question": "对比两版，脉冲 PC 端有本次才出现的错误吗？"
+  },
+  {
+    "id": "H07",
+    "bundle": "Pulse",
+    "question": "新版脉冲的拖尾贴图发生改动，应该通知哪些特效的制作者？"
+  },
+  {
+    "id": "H08",
+    "bundle": "Pulse",
+    "question": "脉冲的拖尾贴图是否超尺寸？目标平台待定。"
+  }
+]

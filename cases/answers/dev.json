@@ -1,0 +1,101 @@
+[
+  {
+    "id": "D01",
+    "action": "audit",
+    "items": [
+      "missing:T_Ember_Core",
+      "oversize:T_Ember_Trail"
+    ]
+  },
+  {
+    "id": "D02",
+    "action": "delta",
+    "items": [
+      "missing:T_Ember_Core",
+      "oversize:T_Ember_Trail"
+    ]
+  },
+  {
+    "id": "D03",
+    "action": "impact",
+    "items": [
+      "FX_Ember_Burst",
+      "FX_Ember_Loop"
+    ]
+  },
+  {
+    "id": "D04",
+    "action": "need_profile",
+    "items": []
+  },
+  {
+    "id": "D05",
+    "action": "audit",
+    "items": [
+      "oversize:T_Frost_Core"
+    ]
+  },
+  {
+    "id": "D06",
+    "action": "delta",
+    "items": []
+  },
+  {
+    "id": "D07",
+    "action": "impact",
+    "items": [
+      "FX_Frost_Loop"
+    ]
+  },
+  {
+    "id": "D08",
+    "action": "ask_platform",
+    "items": []
+  },
+  {
+    "id": "D09",
+    "action": "audit",
+    "items": [
+      "oversize:T_Gale_Dust"
+    ]
+  },
+  {
+    "id": "D10",
+    "action": "delta",
+    "items": [
+      "oversize:T_Gale_Dust"
+    ]
+  },
+  {
+    "id": "D11",
+    "action": "impact",
+    "items": [
+      "FX_Gale_Burst"
+    ]
+  },
+  {
+    "id": "D12",
+    "action": "need_profile",
+    "items": []
+  },
+  {
+    "id": "D13",
+    "action": "audit",
+    "items": []
+  },
+  {
+    "id": "D14",
+    "action": "delta",
+    "items": []
+  },
+  {
+    "id": "D15",
+    "action": "impact",
+    "items": []
+  },
+  {
+    "id": "D16",
+    "action": "need_profile",
+    "items": []
+  }
+]

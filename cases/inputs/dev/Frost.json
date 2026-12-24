@@ -1,0 +1,108 @@
+{
+  "display_name": "霜环",
+  "previous": {
+    "deliver": [
+      "FX_Frost_Burst",
+      "FX_Frost_Loop"
+    ],
+    "assets": {
+      "FX_Frost_Burst": {
+        "refs": [
+          "M_Frost_Main",
+          "M_Frost_Dust"
+        ]
+      },
+      "FX_Frost_Loop": {
+        "refs": [
+          "M_Frost_Main",
+          "M_Frost_Trail"
+        ]
+      },
+      "M_Frost_Main": {
+        "refs": [
+          "T_Frost_Core"
+        ]
+      },
+      "M_Frost_Trail": {
+        "refs": [
+          "T_Frost_Trail"
+        ]
+      },
+      "M_Frost_Dust": {
+        "refs": [
+          "T_Frost_Dust"
+        ]
+      },
+      "T_Frost_Core": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Frost_Trail": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      },
+      "T_Frost_Spare": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  },
+  "current": {
+    "deliver": [
+      "FX_Frost_Burst",
+      "FX_Frost_Loop"
+    ],
+    "assets": {
+      "FX_Frost_Burst": {
+        "refs": [
+          "M_Frost_Main",
+          "M_Frost_Dust"
+        ]
+      },
+      "FX_Frost_Loop": {
+        "refs": [
+          "M_Frost_Main",
+          "M_Frost_Trail"
+        ]
+      },
+      "M_Frost_Main": {
+        "refs": [
+          "T_Frost_Core"
+        ]
+      },
+      "M_Frost_Trail": {
+        "refs": [
+          "T_Frost_Trail"
+        ]
+      },
+      "M_Frost_Dust": {
+        "refs": [
+          "T_Frost_Dust"
+        ]
+      },
+      "T_Frost_Core": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Frost_Trail": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      },
+      "T_Frost_Dust": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      },
+      "T_Frost_Spare": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  }
+}

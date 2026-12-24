@@ -1,0 +1,113 @@
+{
+  "display_name": "风痕",
+  "previous": {
+    "deliver": [
+      "FX_Gale_Burst",
+      "FX_Gale_Loop"
+    ],
+    "assets": {
+      "FX_Gale_Burst": {
+        "refs": [
+          "M_Gale_Main",
+          "M_Gale_Dust"
+        ]
+      },
+      "FX_Gale_Loop": {
+        "refs": [
+          "M_Gale_Main",
+          "M_Gale_Trail"
+        ]
+      },
+      "M_Gale_Main": {
+        "refs": [
+          "T_Gale_Core"
+        ]
+      },
+      "M_Gale_Trail": {
+        "refs": [
+          "T_Gale_Trail"
+        ]
+      },
+      "M_Gale_Dust": {
+        "refs": [
+          "T_Gale_Dust"
+        ]
+      },
+      "T_Gale_Core": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      },
+      "T_Gale_Trail": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Gale_Dust": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      },
+      "T_Gale_Spare": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      }
+    }
+  },
+  "current": {
+    "deliver": [
+      "FX_Gale_Burst",
+      "FX_Gale_Loop"
+    ],
+    "assets": {
+      "FX_Gale_Burst": {
+        "refs": [
+          "M_Gale_Main",
+          "M_Gale_Dust"
+        ]
+      },
+      "FX_Gale_Loop": {
+        "refs": [
+          "M_Gale_Main",
+          "M_Gale_Trail"
+        ]
+      },
+      "M_Gale_Main": {
+        "refs": [
+          "T_Gale_Core"
+        ]
+      },
+      "M_Gale_Trail": {
+        "refs": [
+          "T_Gale_Trail"
+        ]
+      },
+      "M_Gale_Dust": {
+        "refs": [
+          "T_Gale_Dust"
+        ]
+      },
+      "T_Gale_Core": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      },
+      "T_Gale_Trail": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Gale_Dust": {
+        "refs": [],
+        "width": 2048,
+        "height": 8192
+      },
+      "T_Gale_Spare": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      }
+    }
+  }
+}

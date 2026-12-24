@@ -1,0 +1,108 @@
+{
+  "display_name": "余烬",
+  "previous": {
+    "deliver": [
+      "FX_Ember_Burst",
+      "FX_Ember_Loop"
+    ],
+    "assets": {
+      "FX_Ember_Burst": {
+        "refs": [
+          "M_Ember_Main",
+          "M_Ember_Dust"
+        ]
+      },
+      "FX_Ember_Loop": {
+        "refs": [
+          "M_Ember_Main",
+          "M_Ember_Trail"
+        ]
+      },
+      "M_Ember_Main": {
+        "refs": [
+          "T_Ember_Core"
+        ]
+      },
+      "M_Ember_Trail": {
+        "refs": [
+          "T_Ember_Trail"
+        ]
+      },
+      "M_Ember_Dust": {
+        "refs": [
+          "T_Ember_Dust"
+        ]
+      },
+      "T_Ember_Core": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      },
+      "T_Ember_Trail": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      },
+      "T_Ember_Dust": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      },
+      "T_Ember_Spare": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      }
+    }
+  },
+  "current": {
+    "deliver": [
+      "FX_Ember_Burst",
+      "FX_Ember_Loop"
+    ],
+    "assets": {
+      "FX_Ember_Burst": {
+        "refs": [
+          "M_Ember_Main",
+          "M_Ember_Dust"
+        ]
+      },
+      "FX_Ember_Loop": {
+        "refs": [
+          "M_Ember_Main",
+          "M_Ember_Trail"
+        ]
+      },
+      "M_Ember_Main": {
+        "refs": [
+          "T_Ember_Core"
+        ]
+      },
+      "M_Ember_Trail": {
+        "refs": [
+          "T_Ember_Trail"
+        ]
+      },
+      "M_Ember_Dust": {
+        "refs": [
+          "T_Ember_Dust"
+        ]
+      },
+      "T_Ember_Trail": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Ember_Dust": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      },
+      "T_Ember_Spare": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      }
+    }
+  }
+}

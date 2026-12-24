@@ -1,0 +1,108 @@
+{
+  "display_name": "极光",
+  "previous": {
+    "deliver": [
+      "FX_Aurora_Burst",
+      "FX_Aurora_Loop"
+    ],
+    "assets": {
+      "FX_Aurora_Burst": {
+        "refs": [
+          "M_Aurora_Main",
+          "M_Aurora_Dust"
+        ]
+      },
+      "FX_Aurora_Loop": {
+        "refs": [
+          "M_Aurora_Main",
+          "M_Aurora_Trail"
+        ]
+      },
+      "M_Aurora_Main": {
+        "refs": [
+          "T_Aurora_Core"
+        ]
+      },
+      "M_Aurora_Trail": {
+        "refs": [
+          "T_Aurora_Trail"
+        ]
+      },
+      "M_Aurora_Dust": {
+        "refs": [
+          "T_Aurora_Dust"
+        ]
+      },
+      "T_Aurora_Core": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Aurora_Trail": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      },
+      "T_Aurora_Dust": {
+        "refs": [],
+        "width": 1024,
+        "height": 1024
+      },
+      "T_Aurora_Spare": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      }
+    }
+  },
+  "current": {
+    "deliver": [
+      "FX_Aurora_Burst",
+      "FX_Aurora_Loop"
+    ],
+    "assets": {
+      "FX_Aurora_Burst": {
+        "refs": [
+          "M_Aurora_Main",
+          "M_Aurora_Dust"
+        ]
+      },
+      "FX_Aurora_Loop": {
+        "refs": [
+          "M_Aurora_Main",
+          "M_Aurora_Trail"
+        ]
+      },
+      "M_Aurora_Main": {
+        "refs": [
+          "T_Aurora_Core"
+        ]
+      },
+      "M_Aurora_Trail": {
+        "refs": [
+          "T_Aurora_Trail"
+        ]
+      },
+      "M_Aurora_Dust": {
+        "refs": [
+          "T_Aurora_Dust"
+        ]
+      },
+      "T_Aurora_Core": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Aurora_Dust": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Aurora_Spare": {
+        "refs": [],
+        "width": 512,
+        "height": 512
+      }
+    }
+  }
+}

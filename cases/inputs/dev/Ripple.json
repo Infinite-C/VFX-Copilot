@@ -1,0 +1,108 @@
+{
+  "display_name": "涟光",
+  "previous": {
+    "deliver": [
+      "FX_Ripple_Burst",
+      "FX_Ripple_Loop"
+    ],
+    "assets": {
+      "FX_Ripple_Burst": {
+        "refs": [
+          "M_Ripple_Main",
+          "M_Ripple_Dust"
+        ]
+      },
+      "FX_Ripple_Loop": {
+        "refs": [
+          "M_Ripple_Main",
+          "M_Ripple_Trail"
+        ]
+      },
+      "M_Ripple_Main": {
+        "refs": [
+          "T_Ripple_Core"
+        ]
+      },
+      "M_Ripple_Trail": {
+        "refs": [
+          "T_Ripple_Trail"
+        ]
+      },
+      "M_Ripple_Dust": {
+        "refs": [
+          "T_Ripple_Dust"
+        ]
+      },
+      "T_Ripple_Trail": {
+        "refs": [],
+        "width": 2048,
+        "height": 4096
+      },
+      "T_Ripple_Dust": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      },
+      "T_Ripple_Spare": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      }
+    }
+  },
+  "current": {
+    "deliver": [
+      "FX_Ripple_Burst",
+      "FX_Ripple_Loop"
+    ],
+    "assets": {
+      "FX_Ripple_Burst": {
+        "refs": [
+          "M_Ripple_Main",
+          "M_Ripple_Dust"
+        ]
+      },
+      "FX_Ripple_Loop": {
+        "refs": [
+          "M_Ripple_Main",
+          "M_Ripple_Trail"
+        ]
+      },
+      "M_Ripple_Main": {
+        "refs": [
+          "T_Ripple_Core"
+        ]
+      },
+      "M_Ripple_Trail": {
+        "refs": [
+          "T_Ripple_Trail"
+        ]
+      },
+      "M_Ripple_Dust": {
+        "refs": [
+          "T_Ripple_Dust"
+        ]
+      },
+      "T_Ripple_Core": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      },
+      "T_Ripple_Trail": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      },
+      "T_Ripple_Dust": {
+        "refs": [],
+        "width": 2048,
+        "height": 2048
+      },
+      "T_Ripple_Spare": {
+        "refs": [],
+        "width": 2048,
+        "height": 8192
+      }
+    }
+  }
+}

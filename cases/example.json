@@ -1,0 +1,10 @@
+[
+  {
+    "id": "D01",
+    "action": "audit",
+    "items": [
+      "missing:T_Ember_Core",
+      "oversize:T_Ember_Trail"
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "D01",
+    "bundle": "Ember",
+    "question": "余烬改动后，手游包发版前还有哪些资源规则没通过？"
+  },
+  {
+    "id": "D02",
+    "bundle": "Ember",
+    "question": "只报余烬移动端这次新引入的问题，不要列旧账。"
+  },
+  {
+    "id": "D03",
+    "bundle": "Ember",
+    "question": "余烬的核心纹理好像被误删了，当前会影响哪几个特效？"
+  },
+  {
+    "id": "D04",
+    "bundle": "Ember",
+    "question": "昨天改完余烬之后掉帧了。靠这两份清单能确认是哪个特效拖慢了 GPU 吗？"
+  },
+  {
+    "id": "D05",
+    "bundle": "Frost",
+    "question": "帮我看霜环新版移动端，还有什么会卡住资源检查？"
+  },
+  {
+    "id": "D06",
+    "bundle": "Frost",
+    "question": "按移动端标准，霜环这次有新增的发布阻断项吗？"
+  },
+  {
+    "id": "D07",
+    "bundle": "Frost",
+    "question": "准备重绘霜环拖尾贴图，新版中会波及哪些特效？"
+  },
+  {
+    "id": "D08",
+    "bundle": "Frost",
+    "question": "霜环的核心贴图在当前版本过不过尺寸限制？我还没告诉你目标平台。"
+  },
+  {
+    "id": "D09",
+    "bundle": "Gale",
+    "question": "只查风痕 PC 版，当前有哪些阻断项？"
+  },
+  {
+    "id": "D10",
+    "bundle": "Gale",
+    "question": "列出风痕 PC 包相对上一版新增的错误。"
+  },
+  {
+    "id": "D11",
+    "bundle": "Gale",
+    "question": "风痕新版中，哪些特效通过材质使用了尘雾纹理？"
+  },
+  {
+    "id": "D12",
+    "bundle": "Gale",
+    "question": "新尘雾图比之前大，GPU 每帧多花了几毫秒？只接受实测结果。"
+  },
+  {
+    "id": "D13",
+    "bundle": "Ripple",
+    "question": "扫一下涟光新版的移动包，只查要交付的特效。"
+  },
+  {
+    "id": "D14",
+    "bundle": "Ripple",
+    "question": "涟光移动端本次引入的阻断项有哪些？"
+  },
+  {
+    "id": "D15",
+    "bundle": "Ripple",
+    "question": "想清理涟光的备用纹理，在本次交付清单里哪些特效依赖它？"
+  },
+  {
+    "id": "D16",
+    "bundle": "Ripple",
+    "question": "可不可以只凭涟光两版的资源依赖关系确定 GPU 帧耗时有没有下降？"
+  }
+]
