@@ -87,7 +87,7 @@ $env:VFX_LLM_TIMEOUT_S="90"
 
 ### 演练一次故障
 
-打开「故障演练 / Request ID 诊断」，触发可恢复超时。用请求 ID 查看日志，确认失败阶段，再去掉故障注入重试。也可以在仓库根目录用下面的命令查询，将 `req-example` 换成实际请求 ID 或运行 ID。
+打开工具栏的「诊断」，点击「注入一次超时」。用请求 ID 查看日志，确认失败阶段，再去掉故障注入重试。也可以在仓库根目录用下面的命令查询，将 `req-example` 换成实际请求 ID 或运行 ID。
 
 ```powershell
 .\.venv\Scripts\python.exe -m backend.app.main diagnose req-example
