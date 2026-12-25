@@ -99,7 +99,7 @@ $env:VFX_LLM_TIMEOUT_S="90"
 
 | 验证范围 | 结果 | 说明 |
 | --- | --- | --- |
-| 后端自动化测试 | 30 项通过 | 覆盖图遍历、接口、SSE、任务取消、故障恢复和模拟模型响应 |
+| 后端自动化测试 | 34 项通过 | 覆盖图遍历、真实贴图头解析、UE5 导出、CLI/MCP、接口、SSE、取消与故障恢复 |
 | 离线规则 · 开发集 | 16 / 16 | 自建模拟任务，用于回归 |
 | 离线规则 · 留出集 | 6 / 8 | v0.1.0 冻结配置后的首次评测 |
 | 真实模型端到端评测 | 暂无实测分数 | 模拟响应测试仅验证协议、参数和异常处理 |
@@ -131,4 +131,4 @@ npm.cmd run build
 
 </details>
 
-[任务与评分](cases/README.md) · [验收用例](docs/ACCEPTANCE.md) · [接口实现](backend/app/main.py) · [初版需求与开发交接记录](https://github.com/Infinite-C/VFX-Copilot/blob/8d676978ea1e220193c539fd1a4d08167da1302c/README.md)
+[UE5 / CLI Skill / MCP 接入](integrations/README.md) · [任务与评分](cases/README.md) · [验收用例](docs/ACCEPTANCE.md) · [接口实现](backend/app/main.py) · [初版需求与开发交接记录](https://github.com/Infinite-C/VFX-Copilot/blob/8d676978ea1e220193c539fd1a4d08167da1302c/README.md)

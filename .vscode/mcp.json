@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "vfx-copilot": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "-m",
+        "backend.mcp_server"
+      ]
+    }
+  }
+}
